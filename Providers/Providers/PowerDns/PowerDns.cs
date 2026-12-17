@@ -460,26 +460,26 @@ namespace Providers
             {
                 case "PATCH":
                     request.AddJsonBody(toPost);
-                    var patchResponse = _restClient.Execute(request, Method.PATCH);
+                    var patchResponse = _restClient.Execute(request, Method.Patch);
 
                     return patchResponse.Content;
                 case "POST":
                     request.AddJsonBody(toPost);
-                    var postResponse = _restClient.Execute(request, Method.POST);
+                    var postResponse = _restClient.Execute(request, Method.Post);
 
                     return postResponse.Content;
                 case "PUT":
                     request.AddJsonBody(toPost);
-                    var putResponse = _restClient.Execute(request, Method.PUT);
+                    var putResponse = _restClient.Execute(request, Method.Put);
 
                     return putResponse.Content;
                 case "DELETE":
                     request.AddJsonBody(toPost);
-                    var deleteResponse = _restClient.Execute(request, Method.DELETE);
+                    var deleteResponse = _restClient.Execute(request, Method.Delete);
 
                     return deleteResponse.Content;
                 default:
-                    var getResponse = _restClient.Execute(request, Method.GET);
+                    var getResponse = _restClient.Execute(request, Method.Get);
                     return getResponse.Content;
             }
         }

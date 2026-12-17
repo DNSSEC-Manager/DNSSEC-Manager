@@ -1,0 +1,36 @@
+name: Build & Scan
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore DnssecManager.sln
+
+      - name: Build
+        run: dotnet build DnssecManager.sln -c Release --no-restore
+
+      - name: Publish
+        run: dotnet publish Backend/Backend.csproj -c Release --no-build -o output
+
+      - name: Vulnerability scan
+        run: dotnet list package --vulnerable --include-transitive
+        continue-on-error: true

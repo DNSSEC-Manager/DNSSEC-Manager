@@ -36,7 +36,7 @@ namespace Providers
 
         private string SignPayload(string jsonPayload)
         {
-            using (var sha512 = new SHA512Managed())
+            using (var sha512 = SHA512.Create())
             using (var rsa = new OpenSSLPrivateKeyDecoder().Decode(_privateKeyText))
             {
                 var signer = new RSAPKCS1SignatureFormatter(rsa);

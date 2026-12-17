@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
+using System.Net.Http;
 using System.Text;
 using System.Xml.Serialization;
 using Providers.Dto;
@@ -325,20 +326,12 @@ namespace Providers
 
             string returnString;
 
-            var webReq = (HttpWebRequest)WebRequest.Create(_url);
-            webReq.ContentType = "text/xml";
-            webReq.Method = "POST";
-
-            using (var streamWriter = new StreamWriter(webReq.GetRequestStream(), Encoding.UTF8))
+            using (var httpClient = new HttpClient())
             {
-                streamWriter.Write(serializedString);
-            }
-
-            var webResp = (HttpWebResponse)webReq.GetResponse();
-
-            using (var streamReader = new StreamReader(webResp.GetResponseStream() ?? throw new InvalidOperationException()))
-            {
-                returnString = streamReader.ReadToEnd();
+                using var content = new StringContent(serializedString, Encoding.UTF8, "text/xml");
+                using var response = httpClient.PostAsync(_url, content).GetAwaiter().GetResult();
+                response.EnsureSuccessStatusCode();
+                returnString = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
             }
 
             dynamic returnObj = DynamicXml.Parse(returnString);
